@@ -19,7 +19,7 @@
 
 ## New Features
 
-### ✨ Proc Glow
+### Proc Glow
 Visual glow effect around icons when a trinket/enchant proc is active.
 
 - Glow appears automatically when a proc buff is detected
@@ -33,7 +33,7 @@ Visual glow effect around icons when a trinket/enchant proc is active.
 - Show proc icon instead of item icon while active
 - Text (cooldown, stacks, ilvl) always renders above glow effects
 
-### 🔄 Drag & Drop Positioning
+### Drag & Drop Positioning
 Move trinket icons freely by dragging them with the mouse.
 
 - Toggle drag mode with `/tcd drag` or the button in options
@@ -42,7 +42,7 @@ Move trinket icons freely by dragging them with the mouse.
 - X/Y sliders in options update automatically after dragging
 - Drag mode is disabled during combat
 
-### 💾 Profile System
+### Profile System
 Save and load complete layouts across all your characters.
 
 - Save current icon positions and all settings as a named profile
@@ -50,7 +50,7 @@ Save and load complete layouts across all your characters.
 - Manage profiles via dropdown menu in options or chat commands
 - Profiles are stored account-wide in SavedVariables
 
-### 🔤 Font Settings
+### Font Settings
 Separate font configuration tab with LibSharedMedia-3.0 support.
 
 - Dedicated **Fonts** subcategory in Interface Options
@@ -65,32 +65,6 @@ Separate font configuration tab with LibSharedMedia-3.0 support.
 - [Download](https://github.com/suprepupre/TrinketCDs/releases/latest).
 - Extract `TrinketCDs` folder into `<WoW Folder>/Interface/Addons/` folder.
 
-### Folder structure
-
-```
-Interface/AddOns/TrinketCDs/
-├── Libs/
-│   ├── LibStub/
-│   │   └── LibStub.lua
-│   ├── PoolCompat.lua
-│   └── LibCustomGlow-1.0/
-│       ├── LibCustomGlow-1.0.lua
-│       ├── LibCustomGlow-1.0.toc
-│       ├── LibCustomGlow-1.0.xml
-│       ├── AM_29.blp
-│       ├── Artifacts.blp
-│       ├── IconAlert.blp
-│       ├── IconAlertAnts.blp
-│       └── UIActionBarFX.blp
-├── Media/
-│   ├── BigBorder.blp
-│   └── Emblem.ttf
-├── TrinketCDs.toc
-├── TrinketCDs_Wrath.toc
-├── TrinketCDsDB.lua
-├── TrinketCDs.lua
-└── TrinketCDsOptions.lua
-```
 
 ---
 
@@ -111,13 +85,13 @@ Ctrl+Right mouse click to swap to chicken, left mouse click to use. (Ctrl+Right 
 
 ## Drag & Drop
 
-### How to use:
+### How to use
 1. Type `/tcd drag` in chat (or click "Toggle Drag Mode" button in options)
 2. All trinket/enchant icons will appear with a **yellow highlight**
 3. **Left-click and drag** any icon to move it
 4. Type `/tcd drag` again (or `/tcd lock`) to save positions and return to normal mode
 
-### Notes:
+### Notes
 - Cannot enter drag mode during combat
 - Positions are saved to your character's settings automatically
 - X/Y sliders in the options panel update in real-time after dragging
@@ -129,7 +103,7 @@ Ctrl+Right mouse click to swap to chicken, left mouse click to use. (Ctrl+Right 
 
 ## Profiles
 
-### What is saved in a profile:
+### What is saved in a profile
 - All icon positions (X/Y)
 - Icon sizes, zoom, border settings
 - Font settings (file, CD size, stacks size, item level size)
@@ -137,7 +111,7 @@ Ctrl+Right mouse click to swap to chicken, left mouse click to use. (Ctrl+Right 
 - Global switches (combat only, hide ready, proc glow, glow style, etc.)
 - Per-icon glow toggle
 
-### Using profiles via chat:
+### Using profiles via chat
 ```
 /tcd save MyLayout      — Save current settings
 /tcd load MyLayout      — Load profile
@@ -145,13 +119,13 @@ Ctrl+Right mouse click to swap to chicken, left mouse click to use. (Ctrl+Right 
 /tcd profiles           — List all saved profiles
 ```
 
-### Using profiles via UI:
+### Using profiles via UI
 1. Open options: `/tcd options`
 2. Go to **TrinketCDs → Profiles** subcategory
 3. Select existing profile from dropdown or type a new name
 4. Click **Save**, **Load**, or **Delete**
 
-### Sharing layouts between characters:
+### Sharing layouts between characters
 1. Set up your layout on Character A
 2. `/tcd save healer_layout`
 3. Log in to Character B
@@ -163,24 +137,23 @@ Ctrl+Right mouse click to swap to chicken, left mouse click to use. (Ctrl+Right 
 
 ## Proc Glow
 
-### How it works:
+### How it works
 - When a tracked item proc buff is active, a glow effect appears around the icon.
 - Glow disappears automatically when the buff fades.
 
-### Glow styles:
-
+### Glow styles
 | Style | Description |
 |-------|-------------|
 | **Action Button** | Classic WoW action bar glow with marching ants animation |
 | **Pixel** | Colored pixel dots orbiting the icon border |
 | **Proc Glow** | WeakAuras-style animated proc effect using flipbook spritesheet |
 
-### Settings (TrinketCDs → Glow):
+### Settings (TrinketCDs → Glow)
 - **Enable proc glow** — master toggle for all glow effects
 - **Glow style** — dropdown to choose Action Button, Pixel, or Proc Glow
 - **Per-icon toggles** — enable/disable glow for each equipment slot
 
-### Defaults:
+### Defaults
 - Proc glow is **enabled**
 - Glow style is **Action Button**
 - All icons have glow enabled
@@ -302,3 +275,15 @@ Settings subcategories:
 
 - Original addon by [Ridepad](https://github.com/Ridepad/TrinketCDs)
 - Fork by [suprepupre](https://github.com/suprepupre/TrinketCDs): Drag & Drop, Profiles, Proc Glow, Fonts
+
+---
+
+## Also for WoW 3.3.5a
+
+| Project | What it does |
+|---|---|
+| [wow_optimize](https://github.com/suprepupre/wow-optimize) | Engine-level optimization DLL - allocator, Lua VM, timers, file I/O, frame-time benchmark |
+| [LuaBoost](https://github.com/suprepupre/LuaBoost) | Addon-side GC control, loading-screen helpers, shared APIs for addon authors |
+| [WA_SafeGuard](https://github.com/suprepupre/WA_SafeGuard) | Backs up WeakAuras so a forced disconnect cannot wipe your auras |
+| [DefileAlert](https://github.com/suprepupre/DefileAlert) | Instant Defile target callout for the Lich King encounter |
+| [DSPlates](https://github.com/suprepupre/DSPlates) | Divine Storm icon on enemy nameplates, with range checking (Paladin) |
