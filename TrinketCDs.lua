@@ -39,12 +39,13 @@ local GLOW_STYLE_BUTTON = 1
 local GLOW_STYLE_PIXEL = 2
 local GLOW_STYLE_PROC = 3
 local GLOW_FREQUENCY = 0.25
-local GLOW_FRAMELEVEL = 8
+local GLOW_FRAMELEVEL = 2
 local PIXEL_KEY = "TCD"
 local PIXEL_LINES = 8
 local PIXEL_LENGTH = 10
 local PIXEL_THICKNESS = 1
 
+local COOLDOWN_TEXT_FRAMELEVEL = 20
 local TEXT_OVERLAY_FRAMELEVEL = 30
 
 local function ButtonGlow_Update(r)
@@ -644,7 +645,11 @@ end
 local function add_cooldown_text(self)
     if OmniCC then return end
 
-    self.cooldown.text = new_font_overlay(self.cooldown)
+    self.cooldown_text_frame = CreateFrame("Frame", nil, self.cooldown)
+    self.cooldown_text_frame:SetAllPoints()
+    self.cooldown_text_frame:SetFrameLevel(self:GetFrameLevel() + COOLDOWN_TEXT_FRAMELEVEL)
+
+    self.cooldown.text = new_font_overlay(self.cooldown_text_frame)
     self.cooldown.text:SetPoint("CENTER")
     self.cooldown:SetScript("OnUpdate", function()
         if not self.cooldown_current_end then return end
@@ -661,15 +666,19 @@ local function add_cooldown_text(self)
 end
 
 local function add_text_layer(self)
+    self.ilvl_overlay = CreateFrame("Frame", nil, self)
+    self.ilvl_overlay:SetAllPoints()
+    self.ilvl_overlay:SetFrameLevel(self.cooldown:GetFrameLevel())
+
+    self.ilvl_text = new_font_overlay(self.ilvl_overlay)
+    self.ilvl_text:SetPoint("BOTTOMRIGHT", 0, 2)
+
     self.text_overlay = CreateFrame("Frame", nil, self)
     self.text_overlay:SetAllPoints()
     self.text_overlay:SetFrameLevel(self:GetFrameLevel() + TEXT_OVERLAY_FRAMELEVEL)
 
     self.stacks_text = new_font_overlay(self.text_overlay)
     self.stacks_text:SetWidth(self.settings.ICON_SIZE)
-
-    self.ilvl_text = new_font_overlay(self.text_overlay)
-    self.ilvl_text:SetPoint("BOTTOMRIGHT", 0, 2)
 end
 
 local function set_new_font(text, icon_size, text_size)
@@ -714,6 +723,14 @@ local function RedrawFrame(self)
     self:SetSize(_icon_size, _icon_size)
     self:ClearAllPoints()
     self:SetPoint("CENTER", UIParent, "CENTER", self.settings.POS_X, self.settings.POS_Y)
+
+    if self.ilvl_overlay then
+        self.ilvl_overlay:SetFrameLevel(self.cooldown:GetFrameLevel())
+    end
+
+    if self.cooldown_text_frame then
+        self.cooldown_text_frame:SetFrameLevel(self:GetFrameLevel() + COOLDOWN_TEXT_FRAMELEVEL)
+    end
 
     if self.text_overlay then
         self.text_overlay:SetFrameLevel(self:GetFrameLevel() + TEXT_OVERLAY_FRAMELEVEL)
