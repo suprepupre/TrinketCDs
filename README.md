@@ -31,7 +31,7 @@ Visual glow effect around icons when a trinket/enchant proc is active.
 - Bundled [LibCustomGlow-1.0] with 3.3.5a compatibility
 - Dedicated **Glow** settings tab in Interface Options
 - Show proc icon instead of item icon while active
-- Text (cooldown, stacks, ilvl) always renders above glow effects
+- Cooldown timer and stacks always render above glow effects
 
 ### Drag & Drop Positioning
 Move trinket icons freely by dragging them with the mouse.
@@ -243,6 +243,13 @@ Settings subcategories:
 ---
 
 ## Changelog
+
+### v2.4.3
+- Fixed item level text rendering over the cooldown timer (now sits under the timer, like in older versions)
+- Built-in cooldown timer now renders above item level text and proc glow
+- Lowered proc glow frame level so OmniCC timers stay above glow while stacks stay on top
+- Fixed drag mode showing hidden or unequipped slots
+- Fixed selecting Default font not resetting back to Emblem
 
 ### v2.4.2
 - Added 3rd glow style: **Proc Glow** (WeakAuras-style flipbook animation)
