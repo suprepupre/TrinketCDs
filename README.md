@@ -8,7 +8,7 @@
 - Made to remove headache of copying/creating weakauras for every new character/item.
 - Works both on 3.3 and 3.4 WotLK versions.
 - Full database of WotLK/TBC trinkets.
-- Ashen rings, cloak, weapon, hands, boots and belt enchants.
+- Ashen rings, Val'anyr, cloak, weapon, hands, boots and belt enchants.
 - Doesn't depend on combat log.
 - Proc duration, stacks, cooldown.
 - Cooldown tracking on login and after inventory change.
@@ -243,6 +243,11 @@ Settings subcategories:
 ---
 
 ## Changelog
+
+### v2.4.5
+- Added weapon proc tracking support for the Weapon slot
+- Added Val'anyr, Hammer of Ancient Kings (item ID 46017, Blessing of Ancient Kings proc ID 64411, 45s internal cooldown)
+- Added Legendary (quality 5) item level text color
 
 ### v2.4.3
 - Fixed item level text rendering over the cooldown timer (now sits under the timer, like in older versions)

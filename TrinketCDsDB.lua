@@ -422,6 +422,14 @@ DB.ASHEN_RINGS = {
     [52572] = 72412,
 }
 
+DB.WEAPONS = {
+    [46017] = 64411, -- Val'anyr, Hammer of Ancient Kings
+}
+
+DB.WEAPON_PROC_CD = {
+    [64411] = 45, -- Val'anyr, Hammer of Ancient Kings (Blessing of Ancient Kings)
+}
+
 DB.ENCHANTS = {
     ["3601"] = 54793, -- Frag Belt
     ["3604"] = 54758, -- Hyperspeed Accelerators
@@ -456,6 +464,7 @@ DB.ITEM_QUALITY = {
     [2] = function() return 0.12, 1.00, 0.00 end,
     [3] = function() return 0.00, 0.44, 0.87 end,
     [4] = function() return 0.66, 0.33, 1.00 end,
+    [5] = function() return 1.00, 0.50, 0.00 end,
     [7] = function() return 0.90, 0.80, 0.50 end,
 }
 

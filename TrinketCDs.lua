@@ -210,7 +210,7 @@ local function new_not_trinket(item_ID, buff_ID)
 
     item.spell_ID = buff_ID
     item.proc_in_DB = true
-    item.CD = DB.ENCHANT_PROC_CD[buff_ID] or 60
+    item.CD = DB.WEAPON_PROC_CD[buff_ID] or DB.ENCHANT_PROC_CD[buff_ID] or 60
     return item
 end
 
@@ -229,11 +229,14 @@ local function get_item(self)
     local item = ITEMS_CACHE[item_ID]
 
     if self.item_proc_type == "enchant" then
-        local item_link = GetInventoryItemLink("player", self.slot_ID)
-        if not item_link then return end
+        local buff_ID = DB.WEAPONS[item_ID]
+        if not buff_ID then
+            local item_link = GetInventoryItemLink("player", self.slot_ID)
+            if not item_link then return end
 
-        local ench_ID = item_link:match("%d:(%d+)")
-        local buff_ID = DB.ENCHANTS[ench_ID]
+            local ench_ID = item_link:match("%d:(%d+)")
+            buff_ID = DB.ENCHANTS[ench_ID]
+        end
         if item and item.spell_ID == buff_ID then return item end
 
         if not buff_ID then
